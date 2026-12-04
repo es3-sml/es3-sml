@@ -145,7 +145,7 @@
 
 * **Scope:** Service Provider
 * **Service Type:** AI Service
-* AI models and changes are validated before deployment. Validation data is documentated and updated regularly.
+* AI models and changes are validated before deployment. Validation data is documented and updated regularly.
 * **SML 9.CO 5.C 2.Q 1:** Are AI models validated before deployment and are validation procedures and results documented?
 
 ### SML 9.CO 5.C 3 (Governance and Operations)
