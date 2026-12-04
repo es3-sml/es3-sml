@@ -5,6 +5,7 @@ on:
     branches:
       - main # Generate Documentation from main
       - UpdateDocs # Only for Testing
+      - auto-docs-update # for PR generation
 
     paths:
       - 'docs/sml_data.json'
@@ -16,24 +17,8 @@ on:
     branches:
       - main
       - master
-    paths:
-      - 'docs/sml_data.json'
-      - 'docs/generate_docs_from_json.py'
-      - 'mkdocs.yml'
-      - 'docs/**'
-  
-  workflow_dispatch:
+      - auto-docs-update # for PR generation
 
-    paths:
-      - 'docs/sml_data.json'
-      - 'generate_docs_from_json.py'
-      - 'mkdocs.yml'
-      - 'docs/**'
-
-  pull_request:
-    branches:
-      - main
-      - master
     paths:
       - 'docs/sml_data.json'
       - 'docs/generate_docs_from_json.py'
