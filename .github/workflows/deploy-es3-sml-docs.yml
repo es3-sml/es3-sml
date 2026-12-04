@@ -5,6 +5,7 @@ on:
     branches:
       - main # Generate Documentation from main
       - UpdateDocs # Only for Testing
+      - auto-docs-update # for PR generation
 
     paths:
       - 'docs/sml_data.json'
@@ -16,6 +17,8 @@ on:
     branches:
       - main
       - master
+      - auto-docs-update # for PR generation
+
     paths:
       - 'docs/sml_data.json'
       - 'docs/generate_docs_from_json.py'
@@ -29,6 +32,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  pull-requests: write
 
 # Allow one parallel deployment process only (do not cancel running deployment)
 concurrency:
@@ -87,7 +91,18 @@ jobs:
       - name: Generate Markdown Pages from JSON Master
         run: |
           python generate_docs_from_json.py
-          
+
+      - name: Create Pull Request for Generated Docs 
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with: 
+          token: ${{ secrets.GITHUB_TOKEN }} 
+          commit-message: "docs: auto-generate dimension pages from sml_data.json" 
+          title: "Automated Docs Update from sml_data.json" 
+          body: "This PR was automatically created by GitHub Actions. It updates the generated markdown documentation from sml_data.json" 
+          branch: "auto-docs-update"
+          base: "main" # Ziel-Branch, in den gemergt werden soll 
+          delete-branch: true # Löscht den Branch nach dem Merge automatisch
+
       - name: Build MkDocs Site
         run: mkdocs build --strict
 
