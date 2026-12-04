@@ -52,7 +52,7 @@ The tool enables organizations to conduct a comprehensive self-assessment across
 
 ### 🚀 Key Features of the Web Application
 
-*   **Complete Coverage:** All **9 dimensions** and **162 controls** of the SML Framework v1.1 are hierarchically integrated.
+*   **Complete Coverage:** All **9 dimensions** and **158 controls** of the SML Framework v1.1 are hierarchically integrated.
 *   **Hierarchical Structure:** The user interface is logically structured by **Dimension** &rarr; **Control Objective** &rarr; **Control** &rarr; **Question** &rarr; **Evidence**.
 *   **Interactive Dashboard:**
     *   **KPI Display:** Instant and dynamic calculation of the achieved overall SML maturity level (**Basic/None**, **Initial**, **Managed**, **Advanced**, or **Future-proof**).

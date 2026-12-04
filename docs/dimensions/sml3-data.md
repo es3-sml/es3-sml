@@ -82,7 +82,7 @@
 
 * **Scope:** Service Provider
 * **Service Type:** All
-* Processes exist that callow customers to retrieve and export data including all relevant datasets required for continued use.
+* Processes exist that allow customers to retrieve and export data including all relevant datasets required for continued use.
 * **SML 3.CO 2.C 2.Q 1:** Are there defined and implemented processes ensuring that customer data can be retrieved and exported in a complete and consistent manner?
 
 ### SML 3.CO 2.C 3 (Technical)
@@ -180,7 +180,7 @@
 
 * **Scope:** Underlying Service
 * **Service Type:** IaaS, PaaS
-* The underlying service supports mechanisms for ensure data integrity and preventing unauthorized modification or deletion.
+* The underlying service supports mechanisms for ensuring data integrity and preventing unauthorized modification or deletion.
 * **SML 3.CO 4.C 5.Q 1:** Does the underlying service support mechanisms to ensure data integrity and prevent unauthorized modification or deletion?
 
 ---
