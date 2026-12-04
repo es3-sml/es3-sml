@@ -87,18 +87,18 @@ jobs:
       - name: Generate Markdown Pages from JSON Master
         run: |
           python generate_docs_from_json.py
-          
+
+      - name: Create Pull Request for Generated Docs 
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with: 
+          token: ${{ secrets.GITHUB\_TOKEN }} 
+          commit-message: "docs: auto-generate dimension pages from sml_data.json" 
+          title: "Automated Docs Update from sml_data.json" 
+          body: "This PR was automatically created by GitHub Actions to update Markdown docs." 
+          branch: "auto-docs-update"
+
       - name: Build MkDocs Site
         run: mkdocs build --strict
-
-      - name: Commit Generated Documentation (on Push)
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/dimensions/ docs/overview.md
-          git diff-index --quiet HEAD || git commit -m "docs: auto-generate dimension pages from sml_data.json [skip ci]"
-          git push
 
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
